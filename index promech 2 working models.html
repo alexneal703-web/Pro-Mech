@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProMech Auto — Expert Car Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8200C;
+  --dark: #0A0A0A;
+  --dark2: #111111;
+  --dark3: #1A1A1A;
+  --steel: #2A2A2A;
+  --chrome: #C0C0C0;
+  --white: #F5F5F0;
+  --yellow: #F5C518;
+  --text: #B0B0A8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--red);
+  padding: 0 2rem;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+.nav-logo span { color: var(--red); }
+
+.nav-links {
+  display: flex; gap: 1.5rem; align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--chrome); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-cta {
+  background: var(--red); color: var(--white) !important;
+  padding: 0.5rem 1.2rem; border-radius: 2px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: #c01a08 !important; color: var(--white) !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  width: 28px; height: 2px; background: var(--white); display: block;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0;
+  background: var(--dark2); border-bottom: 2px solid var(--red);
+  z-index: 999; padding: 1.5rem 2rem; flex-direction: column; gap: 1rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--chrome); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--steel);
+}
+.mobile-menu a:hover { color: var(--red); }
+
+/* ===== HERO ===== */
+#home {
+  min-height: 100vh;
+  background: 
+    linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(232,32,12,0.08) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="%230A0A0A"/><path d="M0 60L60 0M-15 15L15-15M45 75L75 45" stroke="%231A1A1A" stroke-width="1"/></svg>');
+  display: flex; align-items: center;
+  padding: 70px 2rem 0;
+  position: relative; overflow: hidden;
+}
+
+.hero-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center; width: 100%;
+  padding: 4rem 0;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid var(--red);
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 2px;
+}
+.hero-title .accent { color: var(--red); display: block; }
+
+.hero-sub {
+  color: var(--text);
+  font-size: 1.1rem; line-height: 1.6;
+  margin: 1.5rem 0 2.5rem;
+  font-weight: 300;
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--red); color: var(--white);
+  padding: 0.9rem 2rem; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+  text-transform: uppercase; border: none; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: #c01a08; transform: translateY(-1px); }
+
+.btn-outline {
+  border: 2px solid var(--chrome); color: var(--chrome);
+  padding: 0.9rem 2rem; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+  text-transform: uppercase; background: none; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+}
+.stat {
+  background: var(--dark3);
+  border: 1px solid var(--steel);
+  border-top: 3px solid var(--red);
+  padding: 1.5rem 1rem; text-align: center;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem; color: var(--red); line-height: 1;
+}
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem; color: var(--text);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 5rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 0.5rem; display: block;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 1px; line-height: 1;
+  margin-bottom: 1rem;
+}
+.section-sub {
+  color: var(--text); font-weight: 300; font-size: 1rem;
+  max-width: 600px; line-height: 1.6; margin-bottom: 3rem;
+}
+
+/* ===== INFO STRIP ===== */
+.info-strip {
+  background: var(--red);
+  padding: 1.2rem 2rem;
+  display: flex; justify-content: center; gap: 3rem;
+  flex-wrap: wrap;
+}
+.info-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 0.95rem; letter-spacing: 1px;
+}
+.info-item .icon { font-size: 1.1rem; }
+
+/* ===== SERVICES / MENU ===== */
+#services { background: var(--dark2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  background: var(--dark3);
+  border: 1px solid var(--steel);
+  padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+.service-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { border-color: var(--red); transform: translateY(-3px); }
+
+.service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.service-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.3rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.service-desc { color: var(--text); font-size: 0.9rem; line-height: 1.5; }
+.service-price {
+  margin-top: 1rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; color: var(--yellow);
+}
+.service-price span { font-family: 'Barlow', sans-serif; font-size: 0.8rem; color: var(--text); }
+
+.order-banner {
+  margin-top: 3rem;
+  background: linear-gradient(135deg, var(--red) 0%, #8B0000 100%);
+  padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.order-text h3 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px;
+}
+.order-text p { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-top: 0.3rem; }
+
+/* ===== CAR EXPLORER ===== */
+#cars { background: var(--dark); }
+
+.search-box {
+  display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+}
+.search-input {
+  flex: 1; min-width: 250px;
+  background: var(--dark3); border: 2px solid var(--steel);
+  color: var(--white); padding: 0.9rem 1.2rem;
+  font-family: 'Barlow', sans-serif; font-size: 1rem;
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--red); }
+.search-input::placeholder { color: var(--text); }
+.search-btn {
+  background: var(--red); color: var(--white); border: none;
+  padding: 0.9rem 2rem; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+}
+.search-btn:hover { background: #c01a08; }
+
+.region-tabs {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.region-tab {
+  background: var(--dark3); border: 1px solid var(--steel);
+  color: var(--chrome); padding: 0.5rem 1.2rem;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+  font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.region-tab:hover, .region-tab.active {
+  background: var(--red); border-color: var(--red); color: var(--white);
+}
+
+.country-section { margin-bottom: 3rem; display: none; }
+.country-section.visible { display: block; }
+
+.country-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem; border-bottom: 2px solid var(--steel);
+}
+.country-flag { font-size: 2rem; }
+.country-name {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.car-card {
+  background: var(--dark3); border: 1px solid var(--steel);
+  padding: 1.2rem; cursor: pointer; transition: all 0.3s;
+  position: relative;
+}
+.car-card:hover { border-color: var(--red); transform: translateY(-2px); }
+.car-card.expanded { border-color: var(--yellow); grid-column: span 2; }
+
+.car-make {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--red);
+}
+.car-model {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+  letter-spacing: 1px; margin: 0.2rem 0;
+}
+.car-years { color: var(--text); font-size: 0.8rem; }
+
+/* 3D Model Viewer */
+.model-viewer {
+  display: none; margin-top: 1.5rem;
+  background: var(--dark2); border: 1px solid var(--steel);
+  padding: 1.5rem; border-radius: 2px;
+}
+.car-card.expanded .model-viewer { display: block; }
+
+.model-canvas-wrap {
+  position: relative; height: 300px;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, var(--dark2) 70%);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem; overflow: hidden;
+}
+.model-canvas-wrap canvas {
+  cursor: grab;
+}
+.model-canvas-wrap canvas:active { cursor: grabbing; }
+
+.parts-label {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+  font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 1rem;
+}
+.parts-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.5rem;
+}
+.part-chip {
+  background: var(--steel); border: 1px solid rgba(192,192,192,0.15);
+  padding: 0.4rem 0.8rem; font-size: 0.8rem;
+  font-family: 'Barlow', sans-serif; color: var(--chrome);
+  display: flex; align-items: center; gap: 0.5rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.part-chip:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+.part-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+/* ===== HOURS ===== */
+#hours { background: var(--dark2); }
+
+.hours-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+}
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table tr { border-bottom: 1px solid var(--steel); }
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td {
+  padding: 0.9rem 0;
+  font-family: 'Barlow', sans-serif; font-size: 0.95rem;
+}
+.hours-table .day { color: var(--chrome); font-weight: 500; }
+.hours-table .time { color: var(--white); font-weight: 600; text-align: right; }
+.hours-table .closed { color: var(--red); }
+.today-highlight { background: rgba(232,32,12,0.08) !important; }
+.today-highlight td { color: var(--yellow) !important; font-weight: 700 !important; }
+
+.contact-card {
+  background: var(--dark3); border: 1px solid var(--steel);
+  border-top: 3px solid var(--red); padding: 2rem;
+}
+.contact-card h3 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+  letter-spacing: 2px; margin-bottom: 1.5rem;
+}
+.contact-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.contact-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+.contact-info strong {
+  display: block; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 0.2rem;
+}
+.contact-info span { font-size: 1rem; color: var(--chrome); }
+
+/* ===== MAP ===== */
+#location { background: var(--dark); }
+.map-wrap {
+  height: 450px; background: var(--dark3); border: 2px solid var(--steel);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.map-placeholder {
+  text-align: center; z-index: 1;
+}
+.map-placeholder .icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.map-placeholder p { color: var(--text); margin-bottom: 1rem; }
+.map-bg {
+  position: absolute; inset: 0; opacity: 0.08;
+  background: 
+    repeating-linear-gradient(0deg, var(--steel) 0, var(--steel) 1px, transparent 1px, transparent 50px),
+    repeating-linear-gradient(90deg, var(--steel) 0, var(--steel) 1px, transparent 1px, transparent 50px);
+}
+
+/* ===== GALLERY ===== */
+#gallery { background: var(--dark2); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 180px);
+  gap: 0.5rem;
+}
+.gallery-item {
+  background: var(--dark3); border: 1px solid var(--steel);
+  overflow: hidden; cursor: pointer; position: relative;
+  transition: all 0.3s;
+}
+.gallery-item:hover { border-color: var(--red); z-index: 1; transform: scale(1.02); }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(4) { grid-column: span 2; }
+.gallery-item:nth-child(7) { grid-column: span 2; }
+
+.gallery-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.5rem;
+}
+.gallery-emoji { font-size: 2.5rem; }
+.gallery-cap {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--text);
+}
+.gallery-item:hover .gallery-cap { color: var(--white); }
+
+/* Gallery colors */
+.g1 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.g2 { background: linear-gradient(135deg, #0d1117, #1a1a1a); }
+.g3 { background: linear-gradient(135deg, #1c1c1c, #2d1b1b); }
+.g4 { background: linear-gradient(135deg, #111820, #1a2030); }
+.g5 { background: linear-gradient(135deg, #1a1a1a, #2a1500); }
+.g6 { background: linear-gradient(135deg, #0f1923, #1a2530); }
+.g7 { background: linear-gradient(135deg, #1c1c1c, #2c2c2c); }
+.g8 { background: linear-gradient(135deg, #0a0a0a, #1a0a0a); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark2); border-top: 2px solid var(--steel);
+  padding: 3rem 2rem 1.5rem;
+}
+.footer-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 2rem;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+.footer-logo span { color: var(--red); }
+.footer-tagline { color: var(--text); font-size: 0.9rem; line-height: 1.6; }
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--steel); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { color: var(--text); font-size: 0.85rem; }
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); z-index: 2000;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--dark2); border: 2px solid var(--steel);
+  border-top: 4px solid var(--red); max-width: 500px; width: 90%;
+  padding: 2.5rem; position: relative;
+}
+.modal h3 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+  letter-spacing: 2px; margin-bottom: 1.5rem;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--text);
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+.modal-close:hover { color: var(--red); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 3000;
+  background: var(--red); color: var(--white);
+  padding: 1rem 1.5rem; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 1px; font-weight: 600;
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.3s;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); }
+  .hours-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4), .gallery-item:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+  .car-card.expanded { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+  section { padding: 3rem 1rem; }
+  nav { padding: 0 1rem; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .stat { padding: 1rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; height: auto; }
+  .order-banner { text-align: center; justify-content: center; }
+}
+
+/* 3D animation classes */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes rotateSlow { from{transform:rotateY(0deg)} to{transform:rotateY(360deg)} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.animate-in { animation: fadeIn 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Pro<span>Mech</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cars">Car Explorer</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#" class="nav-cta" onclick="openBooking()">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#services" onclick="closeMenu()">Services & Menu</a>
+  <a href="#cars" onclick="closeMenu()">Car Explorer</a>
+  <a href="#hours" onclick="closeMenu()">Opening Hours</a>
+  <a href="#location" onclick="closeMenu()">Our Location</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#" onclick="openBooking(); closeMenu()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">🔧 Adelaide's Premier Workshop</div>
+      <h1 class="hero-title">
+        Your Car<br>
+        <span class="accent">Deserves</span>
+        The Best
+      </h1>
+      <p class="hero-sub">Expert mechanical servicing for every make and model — Australian, Japanese, European, American and more. We know cars inside and out.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">View Services</a>
+        <a href="#cars" class="btn-outline">Explore Cars</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10K</div>
+        <div class="stat-label">Cars Serviced</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">All</div>
+        <div class="stat-label">Makes & Models</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Same</div>
+        <div class="stat-label">Day Service</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">OEM</div>
+        <div class="stat-label">Parts Used</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item"><span class="icon">📞</span><span>(08) XXXX-XXXX — Call Anytime</span></div>
+  <div class="info-item"><span class="icon">🕐</span><span>Mon–Fri: 7:30am–5:30pm</span></div>
+  <div class="info-item"><span class="icon">📍</span><span>123 Main Rd, Your Suburb SA XXXX</span></div>
+</div>
+
+<!-- SERVICES / MENU -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-tag">Our Services</span>
+    <h2 class="section-title">Workshop Menu</h2>
+    <p class="section-sub">Full mechanical, electrical and diagnostic services. Transparent pricing, no surprises.</p>
+
+    <div class="services-grid">
+      <div class="service-card" onclick="showToast('Logbook service booked!')">
+        <div class="service-icon">📋</div>
+        <div class="service-name">Logbook Service</div>
+        <div class="service-desc">Manufacturer-compliant scheduled servicing that keeps your warranty intact. All makes and models.</div>
+        <div class="service-price">From $199 <span>/ service</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Oil change enquiry sent!')">
+        <div class="service-icon">🛢️</div>
+        <div class="service-name">Oil & Filter Change</div>
+        <div class="service-desc">Premium synthetic or conventional oil with OEM-spec filter replacement. Fast turnaround.</div>
+        <div class="service-price">From $89 <span>/ service</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Brake check booked!')">
+        <div class="service-icon">🛑</div>
+        <div class="service-name">Brakes & Rotors</div>
+        <div class="service-desc">Full brake system inspection, pad replacement, rotor machining or replacement. Safety guaranteed.</div>
+        <div class="service-price">From $249 <span>/ axle</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Tyre check booked!')">
+        <div class="service-icon">⭕</div>
+        <div class="service-name">Tyres & Alignment</div>
+        <div class="service-desc">Computerised wheel alignment, tyre rotation, balance and new tyre fitment for all vehicles.</div>
+        <div class="service-price">From $59 <span>/ service</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Engine diagnostic booked!')">
+        <div class="service-icon">💻</div>
+        <div class="service-name">Engine Diagnostics</div>
+        <div class="service-desc">Latest OBD scan tools for all makes. Check engine lights, fault codes, live data analysis.</div>
+        <div class="service-price">From $120 <span>/ scan</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('AC service booked!')">
+        <div class="service-icon">❄️</div>
+        <div class="service-name">Air Conditioning</div>
+        <div class="service-desc">Regassing, leak detection, compressor repair and full AC system overhaul. Licenced technicians.</div>
+        <div class="service-price">From $149 <span>/ regas</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Transmission service booked!')">
+        <div class="service-icon">⚙️</div>
+        <div class="service-name">Transmission Service</div>
+        <div class="service-desc">Auto and manual gearbox servicing, fluid flushes, clutch replacement and rebuild services.</div>
+        <div class="service-price">From $299 <span>/ service</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Pre-purchase inspection booked!')">
+        <div class="service-icon">🔍</div>
+        <div class="service-name">Pre-Purchase Inspection</div>
+        <div class="service-desc">Comprehensive 150-point check before you buy any used vehicle. Written report provided.</div>
+        <div class="service-price">From $185 <span>/ inspection</span></div>
+      </div>
+      <div class="service-card" onclick="showToast('Suspension check booked!')">
+        <div class="service-icon">🔩</div>
+        <div class="service-name">Suspension & Steering</div>
+        <div class="service-desc">Shocks, struts, ball joints, tie rods, control arms. Full suspension diagnostics and repair.</div>
+        <div class="service-price">From $179 <span>/ service</span></div>
+      </div>
+    </div>
+
+    <div class="order-banner">
+      <div class="order-text">
+        <h3>🛒 Order Parts Online</h3>
+        <p>Need a specific part? Browse our online catalogue or place a special order.</p>
+      </div>
+      <a href="#" class="btn-primary" style="background:var(--white);color:var(--red);" onclick="showToast('Opening online store...')">Shop Parts Online →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CAR EXPLORER -->
+<section id="cars">
+  <div class="section-inner">
+    <span class="section-tag">Car Explorer</span>
+    <h2 class="section-title">Find Your Vehicle</h2>
+    <p class="section-sub">Search any make and model — click a car to see a full 3D parts breakdown of everything under the skin.</p>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" class="search-input" id="carSearch" placeholder="Search make or model (e.g. Holden, Corolla, BMW...)" oninput="filterCars(this.value)">
+      <button class="search-btn" onclick="filterCars(document.getElementById('carSearch').value)">Search</button>
+      <button class="search-btn" style="background:var(--steel);" onclick="clearSearch()">Clear</button>
+    </div>
+
+    <!-- Region Tabs -->
+    <div class="region-tabs" id="regionTabs">
+      <button class="region-tab active" onclick="showRegion('australia', this)">🇦🇺 Australian</button>
+      <button class="region-tab" onclick="showRegion('japan', this)">🇯🇵 Japanese</button>
+      <button class="region-tab" onclick="showRegion('europe', this)">🇪🇺 European</button>
+      <button class="region-tab" onclick="showRegion('usa', this)">🇺🇸 American</button>
+      <button class="region-tab" onclick="showRegion('china', this)">🇨🇳 Chinese</button>
+      <button class="region-tab" onclick="showRegion('korea', this)">🇰🇷 Korean</button>
+      <button class="region-tab" onclick="showRegion('india', this)">🇮🇳 Indian</button>
+    </div>
+
+    <!-- Country Sections -->
+    <div id="carSections"></div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="section-inner">
+    <span class="section-tag">When We're Open</span>
+    <h2 class="section-title">Opening Hours</h2>
+    <div class="hours-grid">
+      <div>
+        <table class="hours-table" id="hoursTable"></table>
+      </div>
+      <div class="contact-card">
+        <h3>Get In Touch</h3>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div class="contact-info">
+            <strong>Phone</strong>
+            <span>(08) XXXX-XXXX</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📱</span>
+          <div class="contact-info">
+            <strong>Mobile / After Hours</strong>
+            <span>04XX XXX XXX</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div class="contact-info">
+            <strong>Email</strong>
+            <span>info@promechauto.com.au</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div class="contact-info">
+            <strong>Address</strong>
+            <span>123 Workshop Road,<br>Your Suburb SA XXXX</span>
+          </div>
+        </div>
+        <br>
+        <a href="#" class="btn-primary" style="width:100%;text-align:center;display:block;" onclick="openBooking()">Book a Service</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="location" style="padding-top:0;">
+  <div class="section-inner">
+    <span class="section-tag">Find Us</span>
+    <h2 class="section-title">Our Location</h2>
+    <p class="section-sub">Conveniently located with plenty of parking. Drop off your car and we'll call when it's ready.</p>
+    <div class="map-wrap">
+      <div class="map-bg"></div>
+      <div class="map-placeholder">
+        <span class="icon">📍</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:0.5rem;">ProMech Auto Workshop</h3>
+        <p>123 Workshop Road, Your Suburb SA XXXX</p>
+        <p style="color:var(--text);font-size:0.85rem;margin-bottom:1.5rem;">Replace this placeholder with your Google Maps embed code</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-primary" onclick="event.preventDefault();showToast('Opening Google Maps...')">Open in Google Maps →</a>
+      </div>
+    </div>
+    <p style="color:var(--text);font-size:0.8rem;margin-top:0.8rem;">
+      💡 <strong style="color:var(--chrome)">Developer note:</strong> Replace the map placeholder with: 
+      <code style="background:var(--steel);padding:2px 6px;font-size:0.8rem;">&lt;iframe src="https://maps.google.com/maps?q=YOUR+ADDRESS&output=embed" ...&gt;</code>
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <span class="section-tag">Our Workshop</span>
+    <h2 class="section-title">Photo Gallery</h2>
+    <p class="section-sub">A glimpse inside our state-of-the-art facility and the work we're proud of.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item g1"><div class="gallery-inner"><span class="gallery-emoji">🏭</span><span class="gallery-cap">Workshop Floor</span></div></div>
+      <div class="gallery-item g2"><div class="gallery-inner"><span class="gallery-emoji">🔧</span><span class="gallery-cap">Engine Work</span></div></div>
+      <div class="gallery-item g3"><div class="gallery-inner"><span class="gallery-emoji">⚙️</span><span class="gallery-cap">Transmission</span></div></div>
+      <div class="gallery-item g4"><div class="gallery-inner"><span class="gallery-emoji">🚗</span><span class="gallery-cap">Customer Cars</span></div></div>
+      <div class="gallery-item g5"><div class="gallery-inner"><span class="gallery-emoji">💻</span><span class="gallery-cap">Diagnostics Bay</span></div></div>
+      <div class="gallery-item g6"><div class="gallery-inner"><span class="gallery-emoji">🛞</span><span class="gallery-cap">Tyre Centre</span></div></div>
+      <div class="gallery-item g7"><div class="gallery-inner"><span class="gallery-emoji">🏆</span><span class="gallery-cap">Award Winning</span></div></div>
+      <div class="gallery-item g8"><div class="gallery-inner"><span class="gallery-emoji">👨‍🔧</span><span class="gallery-cap">Our Team</span></div></div>
+    </div>
+    <p style="color:var(--text);font-size:0.8rem;margin-top:1rem;">💡 Replace gallery placeholders with <code style="background:var(--steel);padding:2px 6px;">&lt;img src="photo.jpg"&gt;</code> inside each .gallery-inner div.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Pro<span>Mech</span> Auto</div>
+      <p class="footer-tagline">Adelaide's trusted mechanical workshop. Servicing all makes and models for over 25 years. Quality you can trust, service you'll love.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Logbook Service</a></li>
+        <li><a href="#services">Brakes & Rotors</a></li>
+        <li><a href="#services">Engine Diagnostics</a></li>
+        <li><a href="#services">Air Conditioning</a></li>
+        <li><a href="#services">Transmission</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#cars">Car Explorer</a></li>
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#location">Find Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#" onclick="openBooking()">Book Online</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">(08) XXXX-XXXX</a></li>
+        <li><a href="#">04XX XXX XXX</a></li>
+        <li><a href="#">info@promechauto.com.au</a></li>
+        <li><a href="#">123 Workshop Rd SA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 ProMech Auto. All rights reserved.</span>
+    <span class="footer-copy">ABN: XX XXX XXX XXX | Licenced Motor Vehicle Technician</span>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBooking()">✕</button>
+    <h3>Book a Service</h3>
+    <p style="color:var(--text);margin-bottom:1.5rem;font-size:0.9rem;">Fill in your details and we'll confirm your booking within 1 hour.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <input type="text" class="search-input" placeholder="Your Name" style="width:100%">
+      <input type="tel" class="search-input" placeholder="Phone Number" style="width:100%">
+      <input type="text" class="search-input" placeholder="Your Vehicle (e.g. 2018 Toyota Camry)" style="width:100%">
+      <select class="search-input" style="width:100%;background:var(--dark3);">
+        <option value="">Select Service</option>
+        <option>Logbook Service</option>
+        <option>Oil & Filter Change</option>
+        <option>Brakes & Rotors</option>
+        <option>Tyres & Alignment</option>
+        <option>Engine Diagnostics</option>
+        <option>Air Conditioning</option>
+        <option>Transmission Service</option>
+        <option>Pre-Purchase Inspection</option>
+        <option>Other / Unsure</option>
+      </select>
+      <input type="date" class="search-input" style="width:100%;color-scheme:dark;">
+      <button class="btn-primary" style="width:100%;" onclick="submitBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== DATA ==========
+const carData = {
+  australia: {
+    flag: '🇦🇺',
+    name: 'Australian Made',
+    cars: [
+      { make:'Holden', model:'Commodore', years:'1978–2017', parts:['V6/V8 Engine','Automatic Transmission','MacPherson Strut Front Suspension','IRS Rear Suspension','Disc Brakes All Round','Power Steering Rack','Bosch ABS System','Dual Airbag SRS','Brembo Brake Calipers','AC Delphi Compressor','Alternator 130A','Starter Motor','Fuel Injection System','Exhaust Cat-Back System','Radiator & Cooling System'] },
+      { make:'Holden', model:'Astra', years:'1996–2009', parts:['1.8L Ecotec Engine','5-Speed Manual','Torsion Beam Rear Axle','Front Disc Brakes','ABS Module','EPS Steering','Valeo AC Unit','Bosch Fuel Injectors','Timing Belt Assembly','Alternator','Water Pump','Thermostat Housing','Oxygen Sensors x2','Catalytic Converter','Engine Mount Set'] },
+      { make:'Holden', model:'Cruze', years:'2009–2016', parts:['1.8L Ecotec Engine','6-Speed Auto/Manual','Front Strut Assembly','Rear Beam Axle','Bosch ABS/ESP','Electric Power Steering','Climate Control AC','Dual SRS Airbags','Fuel Rail & Injectors','Timing Chain Kit','Oil Pump Assembly','Radiator Fan Shroud','Battery Tray Assembly','Transmission Mount','Exhaust Manifold'] },
+      { make:'Holden', model:'Colorado', years:'2008–2020', parts:['2.8L Duramax Diesel','6-Speed Auto','4WD Transfer Case','Leaf Spring Rear','Coil Spring Front','Hydraulic Power Steering','Brembo Front Brakes','Drum Rear Brakes','Intercooled Turbocharger','EGR Valve Assembly','DPF Filter Unit','AdBlue System','Diff Lock Actuator','Trailer Brake Controller','Steel Bash Plate'] },
+      { make:'Holden', model:'Captiva', years:'2006–2018', parts:['2.2L Diesel / 2.4L Petrol','6-Speed Auto','AWD Rear Diff','MacPherson Front Struts','Multi-Link Rear','Electronic Stability Control','Turbocharger Assembly','Intercooler','Diesel Fuel Filter','Glow Plug Set x4','HVAC Blower Motor','Cabin Air Filter','Park Assist Sensors','Reverse Camera Module','Tailgate Strut Set'] },
+      { make:'Ford', model:'Falcon', years:'1960–2016', parts:['4.0L Inline 6 / 5.0L V8','6-Speed ZF Auto','Live Rear Axle','Independent Front Suspension','4-Wheel Disc Brakes','Rack & Pinion Steering','Bosch ESP System','Dual Zone Climate Control','Ford BA Injectors','Induction Pack','Coil-on-Plug Ignition','High Output Alternator','Harmonic Balancer','Power Steering Pump','Exhaust Headers Long Tube'] },
+      { make:'Ford', model:'Territory', years:'2004–2016', parts:['4.0L Barra Engine','6-Speed Auto','AWD System','IRS Rear Suspension','Brembo Front Brakes','Electronic Throttle','Terrain Response System','Traction Control Module','Ford Inertia Fuel Switch','Seat Belt Pretensioners x4','ABS Modulator Assembly','Sway Bar Links','CV Axle Shafts AWD','Transfer Case Motor','Spare Wheel Carrier'] },
+      { make:'Ford', model:'Ranger', years:'2006–Present', parts:['2.0L/3.2L Diesel', '6-Speed Auto/Manual','4x4 Part-Time System','Leaf Spring Rear','Twin-Tube Shocks','Hydraulic Disc Brakes','EPAS Unit','Terrain Management System','Diesel Turbo VGT','High Pressure Fuel Pump','Common Rail Injectors','EGR Cooler','Urea Tank AdBlue','Skid Plate Set','Steel Bull Bar Mount'] },
+      { make:'Toyota', model:'HiLux (AU)', years:'1968–Present', parts:['2.8L GD Diesel', '6-Speed Manual/Auto','4WD Part-Time','Leaf Spring Rear','Double Wishbone Front','Hydraulic Power Steering','Disc/Drum Brake Setup','VSC+TRC System','Fuel Filter Water Separator','Turbocharger Assembly','Glow Plug Controller','Intercooler Pipe Set','Rear Diff Lock','Tow Bar Wiring Harness','Snorkel Air Intake'] },
+      { make:'Mitsubishi', model:'Triton (AU)', years:'2006–Present', parts:['2.4L MIVEC Diesel','6-Speed Auto','Super Select 4WD II','Rear Coil Spring (New Gen)','Front Double Wishbone','Active Stability Control','Dynamic Shield Front','Rear Diff Lock Electric','Diesel Glow Plugs x4','EGR Valve Module','Variable Valve Timing','Intercooler Core','Transfer Case Controller','Multi-Mode Cruise Control','Trailer Sway Control'] },
+    ]
+  },
+  japan: {
+    flag: '🇯🇵',
+    name: 'Japanese Vehicles',
+    cars: [
+      { make:'Toyota', model:'Corolla', years:'1966–Present', parts:['1.8L 2ZR Engine','CVT Transmission','MacPherson Front Struts','Torsion Beam Rear','4-Wheel Disc Brakes','Electric Power Steering','Toyota Safety Sense','Dual VVT-i System','AC Compressor Denso','Drive-by-Wire Throttle','Hybrid Battery (if hybrid)','Smart Key System','Lane Departure Camera','Pre-Collision System','Toyota Display Audio'] },
+      { make:'Toyota', model:'Camry', years:'1982–Present', parts:['2.5L A25A Engine','8-Speed Auto','MacPherson Struts Front','Multi-Link Rear','Brembo Brakes Option','Active Cornering Assist','Radar Cruise Control','Dual Zone Climate','Power Tailgate (V6)','Heated/Cooled Seats','10-Speaker JBL Audio','Head-Up Display','Wireless Charger','Digital Rear View Mirror','12.3in Touchscreen'] },
+      { make:'Toyota', model:'LandCruiser', years:'1951–Present', parts:['3.3L Twin-Turbo V6 / 4.5L V8 Diesel','10-Speed Auto','4WD with Crawl Control','KDSS Suspension System','Multi-Terrain Select','Kinetic Dynamic Suspension','E-KDSS Active','Electronically Controlled Diff','Front/Centre/Rear Locks','Air Suspension (200 Series)','Terrain Monitor System','4-Camera Multi-View','Kinetic Energy Recovery','Snorkel Genuine','Heavy Duty Bash Plate'] },
+      { make:'Toyota', model:'HiAce', years:'1967–Present', parts:['2.8L 1GD Diesel','6-Speed Auto','High-Roof Structure Frame','Leaf Spring Rear','Coil Front (H300+)','Drum Rear Brakes','Vehicle Stability Control','Payload Management System','Diesel Particulate Filter','Common Rail System','Roof Ventilation Fans','Partition Wall Mount','Cargo Strap Rails','Dual Sliding Doors','Sliding Roof Option'] },
+      { make:'Honda', model:'Civic', years:'1972–Present', parts:['1.5L VTEC Turbo','CVT / 6MT','MacPherson Front Struts','Multi-Link Rear Suspension','Honda Sensing Suite','Lane Keeping Assist','Adaptive Cruise Control','Wireless Phone Charging','1.5T Turbo Intercooler','Honda Connect Display','Bose Audio (Touring)','Acoustic Windshield','Dual-Zone Automatic AC','Rear Camera Wide Angle','Power Driver Seat'] },
+      { make:'Honda', model:'CRV', years:'1995–Present', parts:['1.5L Turbo / 2.0L Hybrid','CVT Transmission','Real Time AWD System','MacPherson Front Struts','Multi-Link Rear','Honda LaneWatch Camera','Hands-Free Tailgate','ECON Button Eco Mode','Hybrid Motor Generator','e:HEV Drive Unit','Panoramic Roof Assembly','Hands-Free Sliding Door','Heated Steering Wheel','Cold Climate Package','Cargo Cover Auto'] },
+      { make:'Nissan', model:'Patrol', years:'1951–Present', parts:['5.6L V8 Petrol / 3.0L Diesel','7-Speed Auto','4WD Part-Time (older) / AWD','Hydraulic Body Motion Control','Coil Spring All Round','Electronically Controlled Suspension','Terrain Response','Hill Descent Control','HBMC Fluid Reservoir','Air Suspension Option','Hydraulic Steering Damper','Front/Rear Diff Locks','Rock Crawl Mode','360-Degree Camera','Nissan Connect 9in'] },
+      { make:'Nissan', model:'Navara', years:'1986–Present', parts:['2.3L Twin-Turbo Diesel','7-Speed Auto','4WD Dual-Range System','Five-Link Coil Rear (D23)','Double Wishbone Front','Intelligent Around View Monitor','Intelligent Emergency Braking','Intelligent Lane Intervention','Front Parking Sensors','Auto-Levelling Headlights','Rock Crawl Mode','Tow Haul Mode Button','Diesel Fuel Heater','Electric Rear Diff Lock','Intelligent Mobility Unit'] },
+      { make:'Subaru', model:'Outback', years:'1994–Present', parts:['2.5L Boxer Naturally Aspirated / XT Turbo','Lineartronic CVT','Symmetrical AWD System','MacPherson Front','Multi-Link Rear','EyeSight Driver Assist','Stereo Camera Unit','Pre-Collision Braking','Lane Centring Assist','X-Mode Dual Mode','SI Drive System','Navi+ Harman Audio','11.6in Touchscreen','Rear Seat Reminder','Panoramic Moonroof'] },
+      { make:'Mazda', model:'CX-5', years:'2012–Present', parts:['2.5L Skyactiv-G / 2.2L Skyactiv-D','6-Speed Auto','i-Activ AWD System','MacPherson Front Struts','Multi-Link Rear','i-Activsense Suite','360-View Monitor','Traffic Sign Recognition','Rear Cross Traffic Alert','Driver Monitoring System','Bose 10-Speaker Audio','Heated Steering Wheel','Ventilated Front Seats','Power Tailgate','12.3in Digital Cluster'] },
+      { make:'Mitsubishi', model:'Pajero', years:'1981–Present', parts:['3.2L DI-D Turbo Diesel','5-Speed Auto','Super Select 4WD II','Coil Spring All Round','Active Stability Control','Active Traction Control','Rock Crawl Mode','Hill Start Assist','Tow Haul Mode','Rear Diff Lock Electric','Front Diff Lock (Sport)','FERD Active Rear Diff','Skid Plate Set 3-Piece','Snorkel Genuine Mitsubishi','Bullbar ADR Compliant'] },
+      { make:'Suzuki', model:'Jimny', years:'1970–Present', parts:['1.5L K15B Engine','4-Speed Auto / 5MT','4WD with Low Range','Coil Spring All Round','3-Link Rigid Axle Rear','AllGrip Pro 4WD','Hill Hold Control','Rear Locking Diff','Electronic Stability Program','Ladder Frame Chassis','Short Wheelbase Body','Drag Link Steering','Skid Plate 3-Piece','Snorkel Safari Fit','Rock Sliders Body Protection'] },
+    ]
+  },
+  europe: {
+    flag: '🇪🇺',
+    name: 'European Vehicles',
+    cars: [
+      { make:'Volkswagen', model:'Golf', years:'1974–Present', parts:['1.4 TSI / 2.0 TSI / 2.0 TDI','7-Speed DSG','MacPherson Strut Front','Torsion Beam / Multi-Link Rear','DCC Adaptive Damping','Haldex AWD (R)','IQ Drive ADAS','Travel Assist','Wireless App-Connect','360-Degree Area View','Digital Cockpit Pro','Kessy Keyless','Virtual Pedal Tailgate','Dynaudio Sound System','Ergo Comfort Seats'] },
+      { make:'Volkswagen', model:'Tiguan', years:'2007–Present', parts:['2.0 TSI / 2.0 TDI Biturbo','7-Speed DSG','4Motion AWD System','DCC Adaptive Suspension','Air Suspension Option','IQ Matrix LED Lights','Travel Assist 3.0','Trailer Assist','Park Assist Plus','Panoramic Glass Roof','Harman Kardon 480W','Head-Up Display','Massage Seats Front','Ventilated Front Seats','Digital Cockpit 10.25in'] },
+      { make:'BMW', model:'3 Series', years:'1975–Present', parts:['2.0L B48 Turbo / 3.0L B58','8-Speed ZF Auto','xDrive AWD Optional','Adaptive M Suspension','Integral Active Steering','M Sport Brakes','BMW Live Cockpit Pro','Harman Kardon 464W','Gesture Control','Wireless Charging','BMW Head-Up Display','Adaptive LED Headlights','Individual Leather Interior','Driving Experience Control','BMW Intelligent Personal Asst'] },
+      { make:'Mercedes-Benz', model:'C-Class', years:'1993–Present', parts:['2.0L M254 Mild Hybrid','9-Speed 9G-Tronic','4MATIC AWD Option','AIRMATIC Air Suspension','Magic Body Control (S)','AMG Line Brakes','MBUX Hyperscreen Option','Burmester 3D Audio','Digital Light Technology','Active Parking Assist','Traffic Sign Assist','Active Lane Change Assist','360-Camera System','Augmented Navigation','E-Active Body Control'] },
+      { make:'Audi', model:'A4', years:'1994–Present', parts:['2.0 TFSI / 45 TFSI','7-Speed S Tronic DSG','Quattro AWD System','Magnetic Ride Suspension','Progressive Steering','Electromechanical Parking Brake','Virtual Cockpit 12.3in','MMI Navigation Plus','Bang & Olufsen 3D','Night Vision Assist','Audi Pre Sense','Side Assist','Rear Cross Traffic','Matrix LED Headlights','Ambient Lighting 30-Colour'] },
+      { make:'Peugeot', model:'2008', years:'2013–Present', parts:['1.2L PureTech Turbo / E-2008 Electric','8-Speed EAT8 Auto','FWD / AWD Electric','Multi-Link Rear Axle','Electric Range 400km (EV)','Brake Energy Recovery','3D Digital Cockpit','10in Peugeot i-Connect','Night Vision Camera','Hands-Free Parking','360-Degree Camera','Lane Position Assist','Active Blind Spot Detection','Grip Control System','Colour Heads-Up Display'] },
+    ]
+  },
+  usa: {
+    flag: '🇺🇸',
+    name: 'American Vehicles',
+    cars: [
+      { make:'Ford', model:'Mustang', years:'1964–Present', parts:['2.3L EcoBoost / 5.0L Coyote V8','10-Speed SelectShift Auto','Independent Rear Suspension','MagneRide Damping System','Brembo 6-Piston Front','Torsen Differential','Ford Performance Exhaust','Active Exhaust Valve','SYNC 4 12in System','B&O Sound 12-Speaker','Launch Control System','Line Lock Burnout Mode','Selectable Exhaust','Track Apps Data Logger','Recaro Sport Seats'] },
+      { make:'Chevrolet', model:'Silverado', years:'1999–Present', parts:['2.7L Turbo / 5.3L V8 / 6.2L V8','10-Speed Hydra-Matic','4WD with Auto-Trac','Rear Leaf Spring','Front Torsion (older) / A-Arm','StabiliTrak with Trailer Sway','Integrated Trailer Brake','Multimatic DSSV Shocks (ZR2)','EFI Fuel Management','Government of Cylinder Deact','5.0T Payload Capacity','Power Retractable Steps','Bedside Storage Steps','In-Bed Power Outlets 4x','Wireless Device Charging'] },
+      { make:'Jeep', model:'Wrangler', years:'1987–Present', parts:['2.0L Turbo / 3.6L Pentastar V6 / 4xe Plugin Hybrid','8-Speed Auto','Command-Trac / Rock-Trac 4WD','Solid Front & Rear Axle','Electronic Front Axle Disconnect','Tru-Lok Diff Locks','Selec-Trac 4WD Option','Dana 44 Axles','Skid Plate Package','Rock Rails Body Armor','Removable Doors','Fold-Down Windscreen','Auxiliary Switches Overhead','Swaybar Disconnect Electric','AntiSpin Rear Diff'] },
+      { make:'Dodge', model:'Ram 1500', years:'1981–Present', parts:['3.6L Pentastar / 5.7L HEMI / 3.0L EcoDiesel','8-Speed ZF Auto','4x4 with Part-Time & Full-Time','Air Ride Suspension Active Level 4','Coil Spring 5-Link Rear','Quadra-Lift Air Suspension','RamBox Lockable Bed Storage','12in Uconnect 5 Display','Harman Kardon 900W','Adaptive Cruise ACC','Forward Collision Warning','Trailer Blind Spot Monitor','HEMI MDS Cylinder Deact','eTorque 48V Mild Hybrid','Rambar Front Bumper'] },
+    ]
+  },
+  china: {
+    flag: '🇨🇳',
+    name: 'Chinese Vehicles',
+    cars: [
+      { make:'BYD', model:'Seal', years:'2022–Present', parts:['150kW / 230kW Electric Motor','BYD Blade LFP Battery 82.5kWh','BYD e-Platform 3.0','CTB Cell-to-Body Structure','iPedal One-Pedal Drive','DiLink 15.6in Rotating Screen','BYD DiPilot ADAS','NFC Digital Key','V2L Vehicle-to-Load','8-Speaker Dynaudio','Adaptive Air Suspension Option','540-Degree Camera','Intelligent Thermal Mgmt','Heat Pump System','Over-Air Update OTA'] },
+      { make:'BYD', model:'Atto 3', years:'2022–Present', parts:['150kW Front Motor','60.48 / 49.92kWh Blade Battery','Front MacPherson Struts','Rear Multi-Link','Vehicle Stability Control','BYD Safety System','15.6in Rotating Display','Wireless Apple CarPlay','360-Camera Panoramic','Heated Front Seats','Panoramic Fixed Roof','Bose Audio Option','V2L 3.3kW','Smart Entry Keyless','Level 2 ADAS Suite'] },
+      { make:'GWM', model:'Haval H6', years:'2011–Present', parts:['1.5T / 2.0T Petrol / HEV Hybrid','7-Speed DCT','Haldex AWD System','MacPherson Struts Front','Multi-Link Rear','300-Degree Camera','12.3in Central Display','12.3in Driver Display','Wireless Charging','HUD Colour Head-Up','OMODA i-Drive','Front Ventilated Seats','Panoramic Sunroof','L2 Advanced ADAS','360 Transparent Chassis View'] },
+      { make:'MG', model:'ZS EV', years:'2019–Present', parts:['130kW Electric Motor','72.6kWh NMC Battery','MacPherson Strut Front','Torsion Beam Rear','Regen Braking 3 Levels','MG Pilot Safety Suite','10.1in SAIC iSmart','Apple CarPlay/Android Auto','DC Fast Charge 94kW','360-Degree Camera','Heated Front Seats','LED Ambient Lighting','Wireless OTA Updates','Power Management System','Smart Charging Schedule'] },
+      { make:'Chery', model:'Omoda 5', years:'2022–Present', parts:['1.5T Petrol / 1.6T Petrol','CVT Transmission','FWD / AWD Option','MacPherson Front Struts','Multi-Link Rear Independent','14.6in Central Touchscreen','12.3in Digital Cluster','Panoramic Sunroof Power','360-Camera AVM','Face Recognition Optional','L2+ ADAS Suite','Wireless CarPlay/Android','Front Parking Aid Radar','4-Wheel Electronic Brake','Smart Ambient Lighting 32c'] },
+    ]
+  },
+  korea: {
+    flag: '🇰🇷',
+    name: 'Korean Vehicles',
+    cars: [
+      { make:'Hyundai', model:'Tucson', years:'2004–Present', parts:['1.6 Turbo Hybrid / 2.0L Petrol','6-Speed Auto / 8-Speed DCT','HTRAC AWD System','MacPherson Struts Front','Multi-Link Rear','N Line Sport Suspension','Bose Premium Audio','10.25in Navigation Display','Wireless CarPlay','Digital Key 2','BLIS Blind Spot Monitoring','Remote Smart Parking Assist','Highway Drive Assist','Built-In Dashcam','Panoramic Curved OLED (Santa Fe)'] },
+      { make:'Hyundai', model:'i30 N', years:'2017–Present', parts:['2.0L Turbo 202kW/213kW','8-Speed N DCT','LSD Electronic Front','MacPherson Struts N','Multi-Link Rear N Tune','N Brembo Brakes','N Corner Carving Differential','Rev Matching System','Launch Control','N Grin Control 5-Mode','N Track Sense Shift','Torque Vectoring by Braking','N Light Bucket Seats','8in N Performance Display','Pirelli P Zero Standard'] },
+      { make:'Kia', model:'Sportage', years:'1993–Present', parts:['1.6T Hybrid / 2.0L Diesel','6-Speed Auto / 6-Speed Manual','AWD with Torque Vectoring','MacPherson Front','Multi-Link Rear','Kia DriveWise ADAS','Meridian 8-Speaker Audio','12.3in Curved Display','Head-Up Display AR','Remote Smart Park','Over-the-Air Updates','Multi-Terrain AWD Mode','Heated & Ventilated Seats','Wireless Charging 15W','Dual Panoramic Roof'] },
+      { make:'Genesis', model:'GV80', years:'2020–Present', parts:['2.5L Turbo / 3.5L Biturbo','8-Speed Auto','HTRAC AWD','Electronic Controlled Suspension','Air Suspension Option','5-Link Rear Axle','Genesis Active Safety','Highway Driving Assist 2','Remote Smart Parking','Heads-Up Display AR','Lexicon 21-Speaker Audio','14.5in Navigation Display','Digital Outer Mirrors','Rear Occupant Alert','Fingerprint Authentication'] },
+    ]
+  },
+  india: {
+    flag: '🇮🇳',
+    name: 'Indian Vehicles',
+    cars: [
+      { make:'Tata', model:'Nexon EV', years:'2020–Present', parts:['143kW Permanent Magnet Motor','40.5kWh Lithium Titanate Battery','MacPherson Struts Front','Twist Beam Rear','Regenerative Braking System','Tata Zconnect App','10.25in Harman Touchscreen','JBL 9-Speaker Audio','360-Camera System','Wireless Charging','DC Fast Charge 50kW','Automatic Climate Control','Electric Sunroof','ISOFIX Child Seat Anchors','Vehicle Diagnostics Remote'] },
+      { make:'Mahindra', model:'Thar Roxx', years:'2024–Present', parts:['2.0L mStallion Turbo Petrol / 2.2L mHawk Diesel','6-Speed Manual / Automatic','4WD with Low Range Electric Shift','Coil Spring All Round','Front Double Wishbone','Rear Multi-Link Independent','Disc Brakes All Round','Hill Descent Control','Electronic Locking Rear Diff','4x4 Pro Terrain Modes','26.03cm Touchscreen','Wireless Apple CarPlay','Sony Premium Audio','Level 2 ADAS','Ventilated Front Seats'] },
+      { make:'Maruti Suzuki', model:'Grand Vitara', years:'2022–Present', parts:['1.5L Mild Hybrid / 1.5L Strong Hybrid Toyota','6-Speed AT / e-CVT','AllGrip AWD Select','MacPherson Struts Front','Torsion Beam Rear','Regenerative Braking HEV','Head-Up Display','9in SmartPlay Pro+','Wireless CarPlay/Android','360-View Camera','6-Airbag System','Electronic Stability Program','Hill Hold Assist','Digital Climate Control','Panoramic Sunroof Power'] },
+    ]
+  }
+};
+
+// ========== HOURS TABLE ==========
+const hours = [
+  { day: 'Monday', open: '7:30 AM', close: '5:30 PM' },
+  { day: 'Tuesday', open: '7:30 AM', close: '5:30 PM' },
+  { day: 'Wednesday', open: '7:30 AM', close: '5:30 PM' },
+  { day: 'Thursday', open: '7:30 AM', close: '5:30 PM' },
+  { day: 'Friday', open: '7:30 AM', close: '5:00 PM' },
+  { day: 'Saturday', open: '8:00 AM', close: '1:00 PM' },
+  { day: 'Sunday', open: null, close: null },
+];
+
+function buildHours() {
+  const today = new Date().getDay(); // 0=Sun,1=Mon...
+  const dayMap = [6,0,1,2,3,4,5]; // JS Sunday=0 → our index 6
+  const todayIdx = dayMap[today];
+  const table = document.getElementById('hoursTable');
+  hours.forEach((h, i) => {
+    const tr = document.createElement('tr');
+    if (i === todayIdx) tr.classList.add('today-highlight');
+    tr.innerHTML = `
+      <td class="day">${h.day}${i===todayIdx?' <span style="font-size:0.7rem;color:var(--red);">(TODAY)</span>':''}</td>
+      <td class="time">${h.open ? h.open + ' – ' + h.close : '<span class="closed">Closed</span>'}</td>
+    `;
+    table.appendChild(tr);
+  });
+}
+buildHours();
+
+// ========== CAR SECTIONS ==========
+let currentRegion = 'australia';
+let expandedCard = null;
+
+function buildCarSection(region) {
+  const d = carData[region];
+  if (!d) return;
+  const container = document.getElementById('carSections');
+  const existing = document.getElementById('section-' + region);
+  if (existing) {
+    existing.classList.add('visible');
+    return;
+  }
+  const sec = document.createElement('div');
+  sec.className = 'country-section visible';
+  sec.id = 'section-' + region;
+
+  sec.innerHTML = `
+    <div class="country-header">
+      <span class="country-flag">${d.flag}</span>
+      <span class="country-name">${d.name}</span>
+    </div>
+    <div class="cars-grid" id="grid-${region}">
+      ${d.cars.map((car, i) => buildCarCard(car, i, region)).join('')}
+    </div>
+  `;
+  container.appendChild(sec);
+}
+
+function buildCarCard(car, i, region) {
+  const id = `car-${region}-${i}`;
+  const partsHtml = car.parts.map(p => `<div class="part-chip"><span class="part-dot"></span>${p}</div>`).join('');
+  return `
+    <div class="car-card" id="${id}" onclick="toggleCar('${id}', '${car.make}', '${car.model}')">
+      <div class="car-make">${car.make}</div>
+      <div class="car-model">${car.model}</div>
+      <div class="car-years">${car.years}</div>
+      <div style="margin-top:0.6rem;font-size:0.75rem;color:var(--red);">Click to explore →</div>
+      <div class="model-viewer">
+        <div class="parts-label">🔩 3D Parts Breakdown — ${car.make} ${car.model}</div>
+        <div class="model-canvas-wrap" id="canvas-${id}">
+          <canvas id="c-${id}" width="400" height="280"></canvas>
+        </div>
+        <div class="parts-label" style="margin-bottom:0.5rem;">Component List (${car.parts.length} Parts)</div>
+        <div class="parts-grid">${partsHtml}</div>
+        <div style="margin-top:1rem;">
+          <a href="#" class="btn-primary" style="font-size:0.85rem;" onclick="event.stopPropagation();showToast('Service enquiry sent for ${car.make} ${car.model}')">Enquire About This Vehicle</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleCar(id, make, model) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('expanded');
+  // close any open card
+  if (expandedCard && expandedCard !== id) {
+    document.getElementById(expandedCard).classList.remove('expanded');
+    stopAnimation(expandedCard);
+  }
+  if (isOpen) {
+    el.classList.remove('expanded');
+    stopAnimation(id);
+    expandedCard = null;
+  } else {
+    el.classList.add('expanded');
+    expandedCard = id;
+    setTimeout(() => startAnimation(id, make, model), 50);
+    showToast(`Loading ${make} ${model} 3D model...`);
+  }
+}
+
+// ========== 3D CAR RENDERER ==========
+const animations = {};
+
+function startAnimation(id, make, model) {
+  const canvas = document.getElementById('c-' + id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth || 400;
+  canvas.height = 280;
+
+  let angle = 0;
+  let explodeT = 0;
+  let exploding = true;
+  let mouseX = null, isDragging = false, lastX = 0;
+  let manualAngle = 0;
+
+  canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; });
+  canvas.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    manualAngle += (e.clientX - lastX) * 0.01;
+    lastX = e.clientX;
+  });
+  canvas.addEventListener('mouseup', () => isDragging = false);
+  canvas.addEventListener('touchstart', e => { isDragging = true; lastX = e.touches[0].clientX; });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!isDragging) return;
+    manualAngle += (e.touches[0].clientX - lastX) * 0.01;
+    lastX = e.touches[0].clientX;
+  });
+  canvas.addEventListener('touchend', () => isDragging = false);
+
+  const parts3D = [
+    { name:'Body Shell', x:0, y:0, z:0, ex:0, ey:-18, color:'#c0c0c0', w:140, h:28 },
+    { name:'Engine Block', x:-30, y:8, z:10, ex:-50, ey:8, color:'#8B4513', w:50, h:22 },
+    { name:'Transmission', x:10, y:8, z:8, ex:30, ey:8, color:'#696969', w:40, h:18 },
+    { name:'Front Left Wheel', x:-55, y:14, z:0, ex:-80, ey:25, color:'#1a1a1a', w:22, h:22, circle:true },
+    { name:'Front Right Wheel', x:55, y:14, z:0, ex:80, ey:25, color:'#1a1a1a', w:22, h:22, circle:true },
+    { name:'Rear Left Wheel', x:-50, y:14, z:-20, ex:-75, ey:35, color:'#1a1a1a', w:22, h:22, circle:true },
+    { name:'Rear Right Wheel', x:50, y:14, z:-20, ex:75, ey:35, color:'#1a1a1a', w:22, h:22, circle:true },
+    { name:'Exhaust System', x:15, y:20, z:-10, ex:20, ey:50, color:'#a0522d', w:70, h:6 },
+    { name:'Fuel Tank', x:20, y:14, z:-20, ex:40, ey:40, color:'#2f4f4f', w:35, h:14 },
+    { name:'Radiator', x:-62, y:6, z:0, ex:-90, ey:0, color:'#b8860b', w:12, h:30 },
+    { name:'Battery', x:-35, y:12, z:5, ex:-60, ey:50, color:'#228b22', w:20, h:14 },
+    { name:'Suspension Assembly', x:0, y:22, z:0, ex:0, ey:60, color:'#4a4a4a', w:100, h:8 },
+  ];
+
+  function drawIsometric(ctx, p, t, a) {
+    const cosA = Math.cos(a);
+    const sinA = Math.sin(a);
+    const ix = p.x * cosA - p.z * sinA;
+    const iz = p.x * sinA + p.z * cosA;
+    const sx = ix * 0.9 + (p.ex - p.x) * t * 0.9;
+    const sy = p.y + (p.ey - p.y) * t;
+    const cx2 = canvas.width/2 + sx;
+    const cy2 = canvas.height/2 - sy * 1.1 + iz * 0.4;
+
+    ctx.save();
+    ctx.globalAlpha = 0.92;
+    if (p.circle) {
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, p.w/2, 0, Math.PI*2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.strokeStyle = '#555';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Rim
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, p.w/4, 0, Math.PI*2);
+      ctx.strokeStyle = '#888';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else {
+      const rx = p.w/2, ry = p.h/2;
+      ctx.beginPath();
+      ctx.roundRect(cx2 - rx, cy2 - ry, p.w, p.h, 4);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      // Label
+      if (t > 0.3) {
+        ctx.globalAlpha = Math.min(1, (t - 0.3) * 3);
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${Math.max(8, 9)}px Barlow, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.name, cx2, cy2 + 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Background gradient
+    const grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 20, canvas.width/2, canvas.height/2, 200);
+    grad.addColorStop(0, '#1a1a2e');
+    grad.addColorStop(1, '#0a0a0a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Grid floor
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232,32,12,0.12)';
+    ctx.lineWidth = 0.5;
+    for(let gx = 0; gx < canvas.width; gx += 30) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+    }
+    for(let gy = 0; gy < canvas.height; gy += 30) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+    }
+    ctx.restore();
+
+    const a = angle + manualAngle;
+    parts3D.forEach(p => drawIsometric(ctx, p, explodeT, a));
+
+    // Label
+    ctx.fillStyle = 'rgba(232,32,12,0.8)';
+    ctx.font = 'bold 10px Barlow Condensed, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${make.toUpperCase()} ${model.toUpperCase()} — DRAG TO ROTATE`, 10, 20);
+
+    ctx.fillStyle = 'rgba(192,192,192,0.5)';
+    ctx.font = '9px Barlow, sans-serif';
+    ctx.fillText(`Explode: ${Math.round(explodeT*100)}%   Rotation: ${Math.round((a%(Math.PI*2))*180/Math.PI)}°`, 10, canvas.height - 8);
+  }
+
+  let raf;
+  function loop() {
+    if (!isDragging) angle += 0.008;
+    if (exploding && explodeT < 1) explodeT = Math.min(1, explodeT + 0.012);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  loop();
+  animations[id] = { raf, stop: () => cancelAnimationFrame(raf) };
+}
+
+function stopAnimation(id) {
+  if (animations[id]) {
+    animations[id].stop();
+    delete animations[id];
+  }
+}
+
+// ========== REGION TABS ==========
+function showRegion(region, btn) {
+  // Hide all
+  document.querySelectorAll('.country-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentRegion = region;
+  buildCarSection(region);
+  // Clear search
+  document.getElementById('carSearch').value = '';
+}
+
+// Build Australia on load
+buildCarSection('australia');
+
+// ========== SEARCH ==========
+function filterCars(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) {
+    // Show current region's cards normally
+    document.querySelectorAll('.car-card').forEach(c => c.style.display = '');
+    return;
+  }
+  // Show all regions and filter
+  Object.keys(carData).forEach(region => buildCarSection(region));
+  document.querySelectorAll('.country-section').forEach(s => s.classList.add('visible'));
+  
+  document.querySelectorAll('.car-card').forEach(card => {
+    const make = card.querySelector('.car-make').textContent.toLowerCase();
+    const model = card.querySelector('.car-model').textContent.toLowerCase();
+    card.style.display = (make.includes(q) || model.includes(q)) ? '' : 'none';
+  });
+}
+
+function clearSearch() {
+  document.getElementById('carSearch').value = '';
+  document.querySelectorAll('.car-card').forEach(c => c.style.display = '');
+  // Go back to Australia view
+  showRegion('australia', document.querySelector('.region-tab'));
+}
+
+// ========== UI HELPERS ==========
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  hamburger.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+function openBooking() {
+  document.getElementById('bookingModal').classList.add('open');
+}
+function closeBooking() {
+  document.getElementById('bookingModal').classList.remove('open');
+}
+function submitBooking() {
+  closeBooking();
+  showToast('✅ Booking request sent! We\'ll call you shortly.');
+}
+
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+  if (e.target === this) closeBooking();
+});
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Part chip clicks
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('part-chip')) {
+    e.stopPropagation();
+    const part = e.target.textContent.trim();
+    showToast(`🔧 Enquiring about: ${part}`);
+  }
+});
+</script>
+</body>
+</html>
